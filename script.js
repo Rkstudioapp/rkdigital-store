@@ -77,4 +77,122 @@
       }
     });
   });
+
+  // 5. Keep sticky header positioned cleanly below the offer bar
+  var offerBar = document.getElementById('offerBar');
+  function syncOfferBarHeight() {
+    if (!offerBar) return;
+    document.documentElement.style.setProperty(
+      '--offer-bar-height',
+      offerBar.offsetHeight + 'px'
+    );
+  }
+  if (offerBar) {
+    syncOfferBarHeight();
+    window.addEventListener('resize', syncOfferBarHeight, { passive: true });
+    window.addEventListener('load', syncOfferBarHeight);
+  }
+
+  // 6. 30-Minute Offer Countdown Timer (persisted in localStorage)
+  var timerEl = document.getElementById('timer');
+  if (timerEl) {
+    var TIMER_KEY = 'vastu_offer_deadline';
+    var DURATION_MS = 30 * 60 * 1000;
+
+    function getDeadline() {
+      var now = Date.now();
+      var stored = null;
+      try {
+        stored = parseInt(localStorage.getItem(TIMER_KEY), 10);
+      } catch (err) {
+        stored = null;
+      }
+      if (!stored || isNaN(stored) || stored <= now) {
+        stored = now + DURATION_MS;
+        try {
+          localStorage.setItem(TIMER_KEY, String(stored));
+        } catch (err) {
+          // Ignore storage errors (e.g. private browsing restrictions)
+        }
+      }
+      return stored;
+    }
+
+    var deadline = getDeadline();
+
+    function updateTimer() {
+      var remaining = deadline - Date.now();
+      if (remaining <= 0) {
+        deadline = Date.now() + DURATION_MS;
+        try {
+          localStorage.setItem(TIMER_KEY, String(deadline));
+        } catch (err) {
+          // Ignore storage errors
+        }
+        remaining = DURATION_MS;
+      }
+      var totalSeconds = Math.floor(remaining / 1000);
+      var minutes = Math.floor(totalSeconds / 60);
+      var seconds = totalSeconds % 60;
+      timerEl.textContent =
+        String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  }
+
+  // 7. Purchase Notification Popup (every 5 seconds, visible 4 seconds)
+  var popup = document.getElementById('purchasePopup');
+  var popupText = document.getElementById('popupText');
+  if (popup && popupText) {
+    var names = [
+      'રાજેશ પટેલ',
+      'મીનાબેન શાહ',
+      'અમિત દેસાઈ',
+      'પ્રિયા મહેતા',
+      'કિરણ ચૌહાણ',
+      'જયેશ જોશી',
+      'સંગીતા પટેલ',
+      'વિપુલ ત્રિવેદી',
+      'હેતલ પરીખ',
+      'નિરવ દવે',
+      'કૃતિ ભટ્ટ',
+      'દર્શન સોલંકી',
+      'પૂજા રાવલ',
+      'મનીષ મોદી',
+      'શ્રદ્ધા ઠાકર',
+    ];
+    var cities = [
+      'અમદાવાદ',
+      'સુરત',
+      'વડોદરા',
+      'રાજકોટ',
+      'ભાવનગર',
+      'જામનગર',
+      'ગાંધીનગર',
+      'જૂનાગઢ',
+      'અંદાજ',
+      'મહેસાણા',
+    ];
+    var hideTimeout = null;
+
+    function showPurchasePopup() {
+      var name = names[Math.floor(Math.random() * names.length)];
+      var city = cities[Math.floor(Math.random() * cities.length)];
+      popupText.innerHTML =
+        '<strong>' +
+        name +
+        '</strong> (' +
+        city +
+        ') એ અત્યારે <strong>વાસ્તુ સમાધાન</strong> ખરીદી!';
+      popup.classList.add('show');
+      if (hideTimeout) clearTimeout(hideTimeout);
+      hideTimeout = setTimeout(function () {
+        popup.classList.remove('show');
+      }, 4000);
+    }
+
+    setInterval(showPurchasePopup, 5000);
+  }
 })();

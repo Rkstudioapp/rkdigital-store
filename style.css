@@ -41,7 +41,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 122px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -238,17 +238,57 @@ a {
 }
 
 /* =========================================================
+   OFFER BAR (Sticky Top Countdown)
+   ========================================================= */
+:root {
+  --offer-bar-height: 42px;
+}
+
+.offer-bar {
+  background: linear-gradient(90deg, #6B1D0F, #D97706, #6B1D0F);
+  color: #fff;
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.offer-bar strong {
+  color: #FFE9A8;
+}
+
+#timer {
+  background: #fff;
+  color: #6B1D0F;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+  margin-left: 4px;
+  display: inline-block;
+  min-width: 54px;
+  text-align: center;
+}
+
+/* =========================================================
    1. STICKY HEADER
    ========================================================= */
 .site-header {
   position: sticky;
-  top: 0;
-  z-index: 1000;
+  top: var(--offer-bar-height, 42px);
+  z-index: 100;
   background: rgba(255, 248, 236, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(212, 175, 55, 0.3);
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.policy-page .site-header {
+  top: 0;
 }
 
 .site-header.is-scrolled {
@@ -1187,6 +1227,131 @@ a {
   color: rgba(255, 233, 168, 0.85);
 }
 
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 16px 0 8px;
+  font-size: 14px;
+}
+
+.footer-links a {
+  color: #E8C9A0;
+  text-decoration: underline;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+/* =========================================================
+   PURCHASE NOTIFICATION POPUP
+   ========================================================= */
+.purchase-popup {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  background: #fff;
+  border: 1px solid #F0E0C8;
+  border-left: 4px solid #D97706;
+  box-shadow: 0 8px 24px rgba(107, 29, 15, 0.18);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #2B1A0E;
+  z-index: 150;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s, transform 0.4s;
+  max-width: 320px;
+  pointer-events: none;
+}
+
+.purchase-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.popup-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.popup-text strong {
+  color: #6B1D0F;
+}
+
+/* =========================================================
+   POLICY PAGES (privacy.html, terms.html, disclaimer.html)
+   ========================================================= */
+.policy-section {
+  padding: 56px 0 72px;
+  background-color: var(--bg-cream);
+}
+
+.policy-container {
+  max-width: 760px;
+}
+
+.policy-card {
+  background: var(--white);
+  border: 1.5px solid var(--gold-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 40px 36px;
+}
+
+.policy-header {
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
+  padding-bottom: 18px;
+  margin-bottom: 10px;
+}
+
+.policy-header h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  color: var(--maroon);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.policy-updated {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.policy-content h3 {
+  color: #6B1D0F;
+  margin: 24px 0 8px;
+  font-size: 19px;
+}
+
+.policy-content p {
+  color: #4a3a2c;
+  margin-bottom: 10px;
+}
+
+.policy-content a {
+  color: #D97706;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.policy-content a:hover {
+  color: #6B1D0F;
+}
+
+.policy-back {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
 /* =========================================================
    SCROLL REVEAL ANIMATION
    (Only hides elements once JS adds .js-ready on <html>)
@@ -1293,6 +1458,26 @@ html.js-ready .reveal-delay-3 {
    RESPONSIVE — MOBILE (max-width: 600px)
    ========================================================= */
 @media (max-width: 600px) {
+  :root {
+    --offer-bar-height: 34px;
+  }
+
+  .offer-bar {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .purchase-popup {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+  }
+
+  .policy-card {
+    padding: 26px 20px;
+  }
+
   .container {
     padding: 0 16px;
   }
