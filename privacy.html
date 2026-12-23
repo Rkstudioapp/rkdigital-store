@@ -18,35 +18,23 @@
   />
   <link rel="stylesheet" href="style.css" />
 
-  <!-- Meta Pixel Code (Consent-gated: loads only after user accepts cookies) -->
+  <!-- Meta Pixel Code -->
   <script>
-    window.rkMetaPixelLoaded = false;
-    window.loadMetaPixel = function () {
-      if (window.rkMetaPixelLoaded) return;
-      window.rkMetaPixelLoaded = true;
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '747313268391650');
-      fbq('track', 'PageView');
-    };
-    try {
-      if (localStorage.getItem('rk_cookie_consent') === 'accepted') {
-        window.loadMetaPixel();
-      }
-    } catch (e) {}
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '747313268391650');
+  fbq('track', 'PageView');
   </script>
-  <!--
   <noscript>
   <img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=747313268391650&ev=PageView&noscript=1"/>
   </noscript>
-  -->
   <!-- End Meta Pixel Code -->
 </head>
 <body class="policy-page">
@@ -150,19 +138,5 @@
       <p class="footer-copy">© ૨૦૨૬ આર.કે. ડિજિટલ સ્ટોર • rkdigital.store • સર્વ હક્ક અનામત</p>
     </div>
   </footer>
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="કૂકીઝ સંમતિ" hidden>
-    <div class="cookie-banner-inner">
-      <p class="cookie-banner-text">
-        🍪 અમે વેબસાઇટનો અનુભવ સુધારવા અને વિશ્લેષણ (Meta Pixel) માટે કૂકીઝનો ઉપયોગ કરીએ છીએ.
-        <a href="privacy.html">Privacy Policy</a>
-      </p>
-      <div class="cookie-banner-actions">
-        <button type="button" class="btn-cookie-decline" id="cookieDecline">નકારો</button>
-        <button type="button" class="btn-cookie-accept" id="cookieAccept">સ્વીકારો</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
 </body>
 </html>

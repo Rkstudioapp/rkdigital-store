@@ -114,7 +114,6 @@
     var hideTimeout = null;
 
     function showPurchasePopup() {
-      if (document.body.classList.contains('has-cookie-banner')) return;
       var name = names[Math.floor(Math.random() * names.length)];
       var city = cities[Math.floor(Math.random() * cities.length)];
       popupText.innerHTML =
@@ -131,57 +130,5 @@
     }
 
     setInterval(showPurchasePopup, 5000);
-  }
-
-  // 6. Cookie Consent Banner (gates Meta Pixel tracking)
-  var cookieBanner = document.getElementById('cookieBanner');
-  var cookieAccept = document.getElementById('cookieAccept');
-  var cookieDecline = document.getElementById('cookieDecline');
-  if (cookieBanner && cookieAccept && cookieDecline) {
-    var CONSENT_KEY = 'rk_cookie_consent';
-    var savedConsent = null;
-    try {
-      savedConsent = localStorage.getItem(CONSENT_KEY);
-    } catch (err) {
-      savedConsent = null;
-    }
-
-    function hideCookieBanner() {
-      cookieBanner.hidden = true;
-      document.body.classList.remove('has-cookie-banner');
-    }
-
-    if (savedConsent === 'accepted') {
-      if (typeof window.loadMetaPixel === 'function') {
-        window.loadMetaPixel();
-      }
-      hideCookieBanner();
-    } else if (savedConsent === 'declined') {
-      hideCookieBanner();
-    } else {
-      cookieBanner.hidden = false;
-      document.body.classList.add('has-cookie-banner');
-    }
-
-    cookieAccept.addEventListener('click', function () {
-      try {
-        localStorage.setItem(CONSENT_KEY, 'accepted');
-      } catch (err) {
-        // Ignore storage errors
-      }
-      if (typeof window.loadMetaPixel === 'function') {
-        window.loadMetaPixel();
-      }
-      hideCookieBanner();
-    });
-
-    cookieDecline.addEventListener('click', function () {
-      try {
-        localStorage.setItem(CONSENT_KEY, 'declined');
-      } catch (err) {
-        // Ignore storage errors
-      }
-      hideCookieBanner();
-    });
   }
 })();
