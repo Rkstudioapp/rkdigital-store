@@ -78,71 +78,7 @@
     });
   });
 
-  // 5. Keep sticky header positioned cleanly below the offer bar
-  var offerBar = document.getElementById('offerBar');
-  function syncOfferBarHeight() {
-    if (!offerBar) return;
-    document.documentElement.style.setProperty(
-      '--offer-bar-height',
-      offerBar.offsetHeight + 'px'
-    );
-  }
-  if (offerBar) {
-    syncOfferBarHeight();
-    window.addEventListener('resize', syncOfferBarHeight, { passive: true });
-    window.addEventListener('load', syncOfferBarHeight);
-  }
-
-  // 6. 30-Minute Offer Countdown Timer (persisted in localStorage)
-  var timerEl = document.getElementById('timer');
-  if (timerEl) {
-    var TIMER_KEY = 'vastu_offer_deadline';
-    var DURATION_MS = 30 * 60 * 1000;
-
-    function getDeadline() {
-      var now = Date.now();
-      var stored = null;
-      try {
-        stored = parseInt(localStorage.getItem(TIMER_KEY), 10);
-      } catch (err) {
-        stored = null;
-      }
-      if (!stored || isNaN(stored) || stored <= now) {
-        stored = now + DURATION_MS;
-        try {
-          localStorage.setItem(TIMER_KEY, String(stored));
-        } catch (err) {
-          // Ignore storage errors (e.g. private browsing restrictions)
-        }
-      }
-      return stored;
-    }
-
-    var deadline = getDeadline();
-
-    function updateTimer() {
-      var remaining = deadline - Date.now();
-      if (remaining <= 0) {
-        deadline = Date.now() + DURATION_MS;
-        try {
-          localStorage.setItem(TIMER_KEY, String(deadline));
-        } catch (err) {
-          // Ignore storage errors
-        }
-        remaining = DURATION_MS;
-      }
-      var totalSeconds = Math.floor(remaining / 1000);
-      var minutes = Math.floor(totalSeconds / 60);
-      var seconds = totalSeconds % 60;
-      timerEl.textContent =
-        String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
-    }
-
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  }
-
-  // 7. Purchase Notification Popup (every 5 seconds, visible 4 seconds)
+  // 5. Purchase Notification Popup (every 5 seconds, visible 4 seconds)
   var popup = document.getElementById('purchasePopup');
   var popupText = document.getElementById('popupText');
   if (popup && popupText) {
